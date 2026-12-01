@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getGuide } from "@/content/guides";
 import { SYSTEM_PROMPT, userContextBlock, type UserContext } from "@/lib/assistant-prompt";
 import { rateLimitShared } from "@/lib/rate-limit";
+import { trimHistory } from "@/lib/ai-history";
 import { aiBudgetOk, aiKeyPresent, authenticate, cors, streamAnswer } from "@/lib/ai-server";
 
 export const runtime = "nodejs";
@@ -100,6 +101,7 @@ export async function POST(req: Request) {
   if (remaining < 0) return json({ error: "no_credits" }, 402);
 
   const context = await loadContext(auth.supabase, auth.userId, body.situation);
+  const messages = trimHistory(body.messages);
   return streamAnswer({
     userId: auth.userId,
     headers,
@@ -108,6 +110,6 @@ export async function POST(req: Request) {
       { type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } },
       { type: "text", text: userContextBlock(context) },
     ],
-    messages: body.messages,
+    messages,
   });
 }

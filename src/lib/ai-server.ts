@@ -37,7 +37,11 @@ export function aiErrorCode(err: unknown): string {
  */
 export async function aiBudgetOk(): Promise<boolean> {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!serviceKey) return true;
+  if (!serviceKey) {
+    // Sin clave de servidor no hay tope global: solo el de cada cuenta. Configúrala en Vercel (auditoría F-01).
+    console.warn("ai_budget_without_service_key");
+    return true;
+  }
   const limit = Number(process.env.AI_DAILY_QUESTION_LIMIT) || 1000;
   try {
     const admin = createSupabase(SUPABASE_URL, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -46,8 +50,9 @@ export async function aiBudgetOk(): Promise<boolean> {
     if (error) throw error;
     return (count ?? 0) < limit;
   } catch (e) {
+    // Falla cerrado: si no se puede comprobar el gasto del día, no se llama a la IA (auditoría F-01).
     console.error("ai_budget_check_failed", e);
-    return true; // si la comprobación falla, no se bloquea a las personas: el tope por cuenta sigue activo
+    return false;
   }
 }
 
@@ -125,7 +130,7 @@ type StreamInput = {
 export function streamAnswer({ userId, headers, remaining, system, messages, effort = "medium" }: StreamInput): Response {
   const stream = anthropic.messages.stream({
     model: AI_MODEL,
-    max_tokens: 8000, // tope de longitud (y de coste) de cada respuesta
+    max_tokens: 3000, // tope de longitud (y de coste) de cada respuesta (auditoría F-03)
     thinking: { type: "adaptive" },
     output_config: { effort },
     system,
@@ -149,7 +154,8 @@ export function streamAnswer({ userId, headers, remaining, system, messages, eff
         const code = aiErrorCode(err);
         console.error("ai_error", code, err instanceof Anthropic.APIError ? err.message : err);
         if (!sent) await refund(userId);
-        controller.enqueue(encoder.encode(`\n\n⚠️ Error. Inténtalo de nuevo en un momento. / Please try again shortly. [${code}]`));
+        // El código exacto queda en el registro del servidor; a la persona solo se le muestra un aviso genérico (auditoría F-13).
+        controller.enqueue(encoder.encode("\n\n⚠️ Error. Inténtalo de nuevo en un momento. / Please try again shortly."));
       } finally {
         controller.close();
       }

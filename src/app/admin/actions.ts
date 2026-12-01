@@ -13,6 +13,9 @@ async function staff(level: "admin" | "moderator") {
   const supabase = await createClient();
   const { data } = await supabase.rpc(level === "admin" ? "is_admin" : "is_moderator");
   if (data !== true) throw new Error("forbidden");
+  // Doble verificación obligatoria para cualquier acción del panel (auditoría F-05).
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal?.currentLevel !== "aal2") throw new Error("mfa_required");
   return supabase;
 }
 

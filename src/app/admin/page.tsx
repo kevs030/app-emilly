@@ -5,6 +5,7 @@ import { adminSignOut, deleteContent, deleteNews, deleteSponsor, dismissReports,
 import { NewsForm } from "./NewsForm";
 import { SponsorForm } from "./SponsorForm";
 import { AdminLogin } from "./AdminLogin";
+import { AdminMfa } from "./AdminMfa";
 
 export const metadata: Metadata = { title: "Administración", robots: { index: false, follow: false } };
 
@@ -50,6 +51,10 @@ export default async function AdminPage() {
       </div>
     );
   }
+
+  // Doble verificación obligatoria (auditoría F-05): sin el código de la app de autenticación no se ve nada.
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal?.currentLevel !== "aal2") return <AdminMfa />;
 
   const [{ data: statsData }, { data: reportsData }, { data: sponsors }, { data: usageData }, { data: forumData }, { data: newsData }] = await Promise.all([
     supabase.rpc("admin_stats"),

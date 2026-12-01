@@ -5,7 +5,7 @@ import type { L10n } from "./types";
  * BORRADOR: debe revisarlo un profesional de protección de datos antes del lanzamiento.
  * Si cambia el tratamiento de datos en el código, hay que actualizar este texto y su fecha.
  */
-export const PRIVACY_UPDATED = "2026-11-27";
+export const PRIVACY_UPDATED = "2026-12-02";
 
 export const privacyIntro: L10n = {
   es: "A Posto te ayuda con tus trámites en Italia. Aquí explicamos, en claro, qué datos guardamos, para qué y cómo puedes borrarlos.",
@@ -120,7 +120,31 @@ export const privacySections: { title: L10n; items: L10n[] }[] = [
     items: [
       { es: "Supabase: base de datos y cuentas.", it: "Supabase: database e account.", en: "Supabase: database and accounts." },
       { es: "Vercel: alojamiento de la web y del servidor.", it: "Vercel: hosting del sito e del server.", en: "Vercel: hosting of the website and server." },
-      { es: "Anthropic: respuestas del asistente de IA.", it: "Anthropic: risposte dell'assistente IA.", en: "Anthropic: AI assistant answers." },
+      {
+        es: "Anthropic: respuestas del asistente de IA y del lector de documentos. También usamos IA para preparar borradores de novedades (a partir de fuentes oficiales públicas) y respuestas automáticas en la comunidad: para eso solo se procesan las preguntas publicadas en el foro, que ya son públicas, y se firman como «respuesta automática».",
+        it: "Anthropic: risposte dell'assistente IA e del lettore di documenti. Usiamo l'IA anche per preparare bozze di novità (da fonti ufficiali pubbliche) e risposte automatiche nella comunità: a questo scopo si trattano solo le domande pubblicate nel forum, che sono già pubbliche, e le risposte sono firmate «risposta automatica».",
+        en: "Anthropic: answers from the AI assistant and the document reader. We also use AI to draft news items (from public official sources) and automatic replies in the community: only questions published in the forum, which are already public, are processed, and replies are signed “automatic reply”.",
+      },
+      {
+        es: "Resend: envío de los correos con tu código de acceso o de cambio de contraseña (solo tu dirección de correo).",
+        it: "Resend: invio delle email con il codice di accesso o di cambio password (solo il tuo indirizzo email).",
+        en: "Resend: sending the emails with your sign-in or password-change code (only your email address).",
+      },
+      {
+        es: "Cloudflare: gestiona el dominio apostoapp.app y, si está activada, la casilla anti-robots del registro (recibe datos técnicos de la conexión, como la dirección IP).",
+        it: "Cloudflare: gestisce il dominio apostoapp.app e, se attiva, la casella anti-robot della registrazione (riceve dati tecnici della connessione, come l'indirizzo IP).",
+        en: "Cloudflare: manages the apostoapp.app domain and, if enabled, the anti-bot check at sign-up (it receives technical connection data such as the IP address).",
+      },
+      {
+        es: "OpenStreetMap (mapas y búsqueda de direcciones): cuando usas el mapa, tu teléfono pide las imágenes del mapa y las búsquedas directamente a sus servidores, que reciben tu dirección IP y la zona que consultas. Tu ubicación exacta no se guarda.",
+        it: "OpenStreetMap (mappe e ricerca indirizzi): quando usi la mappa, il telefono chiede le immagini e le ricerche direttamente ai loro server, che ricevono il tuo indirizzo IP e la zona consultata. La tua posizione esatta non viene salvata.",
+        en: "OpenStreetMap (maps and address search): when you use the map, your phone requests map tiles and searches directly from their servers, which receive your IP address and the area you look at. Your exact location is not stored.",
+      },
+      {
+        es: "Transferencias fuera de la UE: Anthropic, Vercel, Resend y Cloudflare pueden tratar datos en Estados Unidos. Se hace con las garantías que exige el RGPD (cláusulas contractuales tipo de la Comisión Europea o el Marco de Privacidad de Datos UE-EE. UU., según el proveedor).",
+        it: "Trasferimenti fuori dall'UE: Anthropic, Vercel, Resend e Cloudflare possono trattare dati negli Stati Uniti. Avviene con le garanzie richieste dal GDPR (clausole contrattuali tipo della Commissione europea o Data Privacy Framework UE-USA, a seconda del fornitore).",
+        en: "Transfers outside the EU: Anthropic, Vercel, Resend and Cloudflare may process data in the United States. This is done with the safeguards required by the GDPR (European Commission standard contractual clauses or the EU-US Data Privacy Framework, depending on the provider).",
+      },
       {
         es: "El proveedor de SMS, si te registras con el teléfono, solo para enviarte el código.",
         it: "Il fornitore di SMS, se ti registri con il telefono, solo per inviarti il codice.",
