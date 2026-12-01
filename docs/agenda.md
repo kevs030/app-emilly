@@ -14,7 +14,7 @@ Reglas del agente:
 |---|---|---|---|---|
 | ElevenLabs | Creator (mensual) | según tu plan | 17 de cada mes | Voces de los vídeos. Créditos se renuevan ese día. |
 | vidIQ | gratuito | 0 € | 5 de cada mes (créditos) | Solo se renuevan créditos, no hay cobro. |
-| Dominio apostoapp.app | anual | **por confirmar** | **por confirmar** | Si caduca, la web deja de funcionar. Dime dónde lo compraste y la fecha. |
+| Dominio apostoapp.app | Cloudflare Registrar, anual | ~14 $/año | ~17 nov 2027 (comprado ~17/11/2026; **confirmar en Cloudflare**) | dash.cloudflare.com → Domain Registration → Manage Domains. Dejar «Auto-renew» activado y la tarjeta al día. Avisar 30 días antes y 7 días antes. |
 | Vercel | Hobby (gratis) | 0 € | — | Pasar a Pro cuando se activen anuncios/ingresos (ver «Gastos»). |
 | Supabase | Free | 0 € | — | Valorar Pro cuando haya más usuarios (copias de seguridad diarias). |
 | Resend | Free | 0 € | — | Hasta 3.000 correos/mes. |
