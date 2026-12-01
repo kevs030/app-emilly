@@ -24,7 +24,7 @@ Reglas del agente:
 ## Agenda por días
 
 ### Martes 2 de diciembre
-- [ ] Publicar la novedad del Decreto Flussi: apostoapp.app/admin → Novedades → «Publicar» (antes del 7/12).
+- [x] Publicar la novedad del Decreto Flussi: apostoapp.app/admin → Novedades → «Publicar» (antes del 7/12).
 - [ ] Guardar la llave de firma del APK y su LEEME en 2 sitios (iCloud Drive + USB o gestor de contraseñas).
 
 ### Miércoles 3 de diciembre
@@ -41,7 +41,7 @@ Reglas del agente:
 
 ### Sábado 6 de diciembre
 - [ ] Publicar el texto del codice fiscale en 5 grupos de Facebook (kit de difusión, publicación A).
-- [ ] Responder la pregunta de la Comunidad «Links de empresas» (puede usar la guía de Empleo).
+- [x] Responder la pregunta de la Comunidad «Links de empresas» (respondida por el agente del foro el 1/12).
 
 ### Lunes 8 de diciembre
 - [ ] Imprimir 10 carteles (ES/IT/EN/AR/BN) en una copistería.
@@ -49,7 +49,7 @@ Reglas del agente:
 
 ### Martes 9 de diciembre
 - [ ] Enviar los correos al NAGA y al Milano Welcome Center (y pedir permiso para colgar carteles).
-- [ ] Elegir el modo del agente del foro: A) responde si nadie contesta en unas horas, B) borrador que apruebas, C) al instante.
+- [x] Elegir el modo del agente del foro: elegida la opción A (1/12).
 
 ### Miércoles 10 de diciembre
 - [ ] Solicitar Google AdSense (adsense.google.com) con apostoapp.app.
