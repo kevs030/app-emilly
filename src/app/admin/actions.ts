@@ -107,6 +107,7 @@ export async function createNews(_prev: NewsState, form: FormData): Promise<News
   const { error } = await supabase.from("news").insert({ ...row, published: Boolean(publish), published_at: publish ? new Date().toISOString() : null });
   if (error) return { error: "No se pudo guardar la novedad." };
   revalidatePath("/admin");
+  revalidatePath("/novedades");
   return { ok: true };
 }
 
@@ -116,6 +117,7 @@ export async function setNewsPublished(form: FormData) {
   const supabase = await staff("admin");
   await supabase.from("news").update({ published, published_at: published ? new Date().toISOString() : null }).eq("id", id);
   revalidatePath("/admin");
+  revalidatePath("/novedades");
 }
 
 export async function deleteNews(form: FormData) {
@@ -123,4 +125,5 @@ export async function deleteNews(form: FormData) {
   const supabase = await staff("admin");
   await supabase.from("news").delete().eq("id", id);
   revalidatePath("/admin");
+  revalidatePath("/novedades");
 }

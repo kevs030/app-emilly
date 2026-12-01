@@ -83,6 +83,8 @@ const FOOT = {
   },
 };
 
+const NEWS_LABEL: Record<string, string> = { es: "Novedades", en: "News", it: "Novità" };
+
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const lang = await getLang();
   const f = FOOT[lang];
@@ -90,6 +92,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     { href: "/guias", label: t("navGuides", lang) },
     { href: "/ayudas", label: t("navBonus", lang) },
     { href: "/mapa", label: f.offices },
+    { href: "/novedades", label: NEWS_LABEL[lang] ?? NEWS_LABEL.es },
   ];
   const menus = [
     {
@@ -107,6 +110,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   ];
   const info = [
     { href: "/documentos", label: f.docs },
+    { href: "/novedades", label: NEWS_LABEL[lang] ?? NEWS_LABEL.es },
     { href: "/videos", label: t("navVideos", lang) },
     { href: "/contactos", label: t("navDirectory", lang) },
     { href: "/sobre", label: f.who },
