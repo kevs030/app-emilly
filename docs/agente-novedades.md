@@ -30,8 +30,8 @@ El propietario aprueba **todo** antes de que se vea: el agente nunca publica.
    con 4–6 hashtags) y avisarle al móvil. Recordarle: «Revisa y pulsa Publicar en apostoapp.app/admin → Novedades».
 
 ## Voz
-- Elegida: **pendiente de confirmar por el propietario** (opción A = «Carmen – Locutora» `sHge8q23nEUdrZ9ggcsh`;
-  opción B = «Carmen Teresa» `b1rF6FA2gXv6BmnSUoyf`). Mientras no elija: opción A, modelo `eleven_v4`.
+- Elegida por el propietario (1/12/2026): **opción C, «Kate 4 – Bright, Friendly & Positive»**, voice_id `qWWAqFomnJ99VwQLREfT`,
+  modelo `eleven_v4`. Mujer, español latinoamericano, alegre y cercana.
 
 ## Límites
 - Créditos de ElevenLabs: un vídeo gasta ~650. Si quedan menos de 5.000 créditos en el mes, no hacer vídeo: solo el borrador y avisar.
