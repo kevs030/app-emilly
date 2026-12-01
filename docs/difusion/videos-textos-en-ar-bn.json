@@ -1,0 +1,272 @@
+{
+ "en": {
+  "eyebrow": "Video guide with voice",
+  "step": "Step {n} of {t}",
+  "cf": {
+   "title": "How to get your codice fiscale in Italy",
+   "sub": "Step by step with the A Posto app: what it is, what to bring and the official form explained.",
+   "caps": [
+    "Open A Posto and go to “Guides”",
+    "Choose your procedure: the tax code",
+    "Read what it is, what it is for and what you need",
+    "Tap “Start this procedure” to save your progress",
+    "Tick each step when you complete it",
+    "Check the documents you need to bring",
+    "Download the official AA4/8 form and see what to write in each box"
+   ],
+   "say": [
+    "How to get your codice fiscale in Italy, step by step with A Posto.",
+    "Open A Posto and go to Guides.",
+    "Choose your procedure: the tax code, the codice fiscale.",
+    "Read what it is, what it is for, and what you need.",
+    "Tap “Start this procedure” to save your progress.",
+    "Tick each step as you complete it.",
+    "Check the documents you need to bring.",
+    "Download the official AA4/8 form, and see exactly what to write in each box."
+   ]
+  },
+  "ts": {
+   "title": "How to get your health card",
+   "sub": "Register with the public health service and choose your doctor, step by step with A Posto.",
+   "caps": [
+    "Open “Guides” and choose public healthcare",
+    "See which documents you need to bring",
+    "Book an appointment at the ASL in your city",
+    "Tap “Start this procedure” and tick each step",
+    "In the end you get your card and choose a doctor",
+    "Download the official forms"
+   ],
+   "say": [
+    "How to get your health card in Italy, step by step with A Posto.",
+    "Open Guides and choose public healthcare.",
+    "See which documents you need to bring.",
+    "Book an appointment at the ASL in your city.",
+    "Tap “Start this procedure”, and tick each step.",
+    "In the end, you receive your card and choose your family doctor.",
+    "And you can download the official forms."
+   ]
+  },
+  "a31": {
+   "title": "Article 31, step by step",
+   "sub": "The permit to stay in Italy for the good of your minor child, explained with A Posto.",
+   "caps": [
+    "Open “Guides” and choose Article 31",
+    "See where to apply in your city",
+    "Tap “Start this procedure” and tick each step",
+    "Free advice first, then the Juvenile Court",
+    "Check what to bring and how much it costs",
+    "The benefits you can apply for with this permit"
+   ],
+   "say": [
+    "Article 31: the permit to stay in Italy for the good of your child, explained with A Posto.",
+    "Open Guides and choose Article 31.",
+    "See where to apply in your city.",
+    "Tap “Start this procedure”, and tick each step.",
+    "First, get free advice. Then, apply to the Juvenile Court.",
+    "Check what to bring and how much it costs.",
+    "And see the benefits you can apply for with this permit."
+   ]
+  },
+  "ig": {
+   "title": "Your first month in Italy",
+   "sub": "Integration guide, your consulate and your documents kept safe, with the A Posto app.",
+   "caps": [
+    "On the home screen you have your “Integration guide”",
+    "Open each step: hospitality, SPID, Italian schools, ISEE and bank",
+    "Tick each step when you complete it",
+    "Find your country's consulate",
+    "Address, phone, appointments and the closest one to your city",
+    "And your documents, saved and encrypted on your phone"
+   ],
+   "say": [
+    "Your first month in Italy, with the A Posto app.",
+    "On the home screen you have your integration guide.",
+    "Open each step: hospitality, SPID, Italian classes, ISEE and your bank account.",
+    "Tick each step when you complete it.",
+    "Find your country's consulate.",
+    "Address, phone, appointments, and the one closest to your city.",
+    "And your documents, saved and encrypted on your phone."
+   ]
+  }
+ },
+ "ar": {
+  "eyebrow": "دليل بالفيديو مع صوت",
+  "step": "الخطوة {n} من {t}",
+  "cf": {
+   "title": "كيف تحصل على الرمز الضريبي في إيطاليا",
+   "sub": "خطوة بخطوة مع تطبيق A Posto: ما هو، ماذا تحمل، والاستمارة الرسمية مشروحة.",
+   "caps": [
+    "افتح A Posto وادخل إلى «المعاملات»",
+    "اختر معاملتك: الرمز الضريبي",
+    "اقرأ ما هو، ولماذا يُستخدم، وما تحتاجه",
+    "اضغط «ابدأ هذه المعاملة» لحفظ تقدّمك",
+    "ضع علامة على كل خطوة عند إنجازها",
+    "راجع الوثائق التي يجب أن تحملها",
+    "حمّل الاستمارة الرسمية AA4/8 واعرف ماذا تكتب في كل خانة"
+   ],
+   "say": [
+    "كيف تحصل على الرمز الضريبي في إيطاليا، خطوة بخطوة مع A Posto.",
+    "افتح A Posto وادخل إلى المعاملات.",
+    "اختر معاملتك: الرمز الضريبي، أو الكوديتشي فيسكالي.",
+    "اقرأ ما هو، ولماذا يُستخدم، وما الذي تحتاجه.",
+    "اضغط على «ابدأ هذه المعاملة» لتحفظ تقدّمك.",
+    "ضع علامة على كل خطوة عندما تنجزها.",
+    "راجع الوثائق التي يجب أن تحملها معك.",
+    "حمّل الاستمارة الرسمية AA4/8، واعرف بالضبط ماذا تكتب في كل خانة."
+   ]
+  },
+  "ts": {
+   "title": "كيف تحصل على البطاقة الصحية",
+   "sub": "سجّل في الخدمة الصحية العامة واختر طبيبك، خطوة بخطوة مع A Posto.",
+   "caps": [
+    "افتح «المعاملات» واختر الصحة العامة",
+    "اعرف الوثائق التي يجب أن تحملها",
+    "احجز موعدًا في مكتب ASL في مدينتك",
+    "اضغط «ابدأ هذه المعاملة» وضع علامة على كل خطوة",
+    "في النهاية تستلم بطاقتك وتختار طبيبك",
+    "حمّل الاستمارات الرسمية"
+   ],
+   "say": [
+    "كيف تحصل على البطاقة الصحية في إيطاليا، خطوة بخطوة مع A Posto.",
+    "افتح المعاملات واختر الصحة العامة.",
+    "اعرف الوثائق التي يجب أن تحملها.",
+    "احجز موعدًا في مكتب ASL في مدينتك.",
+    "اضغط على «ابدأ هذه المعاملة»، وضع علامة على كل خطوة.",
+    "في النهاية تستلم بطاقتك وتختار طبيب العائلة.",
+    "ويمكنك تحميل الاستمارات الرسمية."
+   ]
+  },
+  "a31": {
+   "title": "المادة 31، خطوة بخطوة",
+   "sub": "تصريح البقاء في إيطاليا من أجل مصلحة طفلك القاصر، مشروح مع A Posto.",
+   "caps": [
+    "افتح «المعاملات» واختر المادة 31",
+    "اعرف أين تقدّم الطلب في مدينتك",
+    "اضغط «ابدأ هذه المعاملة» وضع علامة على كل خطوة",
+    "استشارة مجانية أولًا، ثم محكمة القاصرين",
+    "راجع ما يجب أن تحمله وكم يكلّف",
+    "المساعدات التي يمكنك طلبها بهذا التصريح"
+   ],
+   "say": [
+    "المادة 31: تصريح البقاء في إيطاليا من أجل مصلحة طفلك، مشروح مع A Posto.",
+    "افتح المعاملات واختر المادة 31.",
+    "اعرف أين تقدّم الطلب في مدينتك.",
+    "اضغط على «ابدأ هذه المعاملة»، وضع علامة على كل خطوة.",
+    "أولًا احصل على استشارة مجانية، ثم قدّم الطلب إلى محكمة القاصرين.",
+    "راجع ما يجب أن تحمله وكم يكلّف.",
+    "واعرف المساعدات التي يمكنك طلبها بهذا التصريح."
+   ]
+  },
+  "ig": {
+   "title": "شهرك الأول في إيطاليا",
+   "sub": "دليل الاندماج وقنصليتك ووثائقك محفوظة بأمان، مع تطبيق A Posto.",
+   "caps": [
+    "في الصفحة الرئيسية تجد «دليل الاندماج»",
+    "افتح كل خطوة: الاستضافة وSPID ومدارس الإيطالية وISEE والبنك",
+    "ضع علامة على كل خطوة عند إنجازها",
+    "ابحث عن قنصلية بلدك",
+    "العنوان والهاتف والمواعيد والأقرب إلى مدينتك",
+    "ووثائقك محفوظة ومشفّرة في هاتفك"
+   ],
+   "say": [
+    "شهرك الأول في إيطاليا، مع تطبيق A Posto.",
+    "في الصفحة الرئيسية تجد دليل الاندماج.",
+    "افتح كل خطوة: الاستضافة، وSPID، ودروس الإيطالية، وISEE، وحسابك البنكي.",
+    "ضع علامة على كل خطوة عندما تنجزها.",
+    "ابحث عن قنصلية بلدك.",
+    "العنوان، والهاتف، والمواعيد، والقنصلية الأقرب إلى مدينتك.",
+    "ووثائقك محفوظة ومشفّرة في هاتفك."
+   ]
+  }
+ },
+ "bn": {
+  "eyebrow": "ভয়েসসহ ভিডিও গাইড",
+  "step": "ধাপ {n} / {t}",
+  "cf": {
+   "title": "ইতালিতে কোডিচে ফিসকালে কীভাবে পাবেন",
+   "sub": "A Posto অ্যাপের সাথে ধাপে ধাপে: এটি কী, কী নিতে হবে আর সরকারি ফর্মের ব্যাখ্যা।",
+   "caps": [
+    "A Posto খুলে «প্রক্রিয়া»-তে যান",
+    "আপনার প্রক্রিয়া বেছে নিন: ট্যাক্স কোড",
+    "পড়ুন এটি কী, কেন লাগে আর কী দরকার",
+    "অগ্রগতি সংরক্ষণে «এই প্রক্রিয়া শুরু করুন» চাপুন",
+    "প্রতিটি ধাপ শেষ হলে চিহ্ন দিন",
+    "কোন কাগজপত্র নিতে হবে দেখে নিন",
+    "সরকারি AA4/8 ফর্ম ডাউনলোড করুন আর প্রতিটি ঘরে কী লিখবেন দেখুন"
+   ],
+   "say": [
+    "ইতালিতে কোডিচে ফিসকালে কীভাবে পাবেন, A Posto-র সাথে ধাপে ধাপে।",
+    "A Posto খুলে প্রক্রিয়া অংশে যান।",
+    "আপনার প্রক্রিয়া বেছে নিন: ট্যাক্স কোড, মানে কোডিচে ফিসকালে।",
+    "পড়ুন এটি কী, কেন লাগে, আর কী কী দরকার।",
+    "আপনার অগ্রগতি সংরক্ষণ করতে «এই প্রক্রিয়া শুরু করুন» চাপুন।",
+    "প্রতিটি ধাপ শেষ হলে চিহ্ন দিন।",
+    "কোন কাগজপত্র সাথে নিতে হবে দেখে নিন।",
+    "সরকারি AA4/8 ফর্ম ডাউনলোড করুন, আর প্রতিটি ঘরে ঠিক কী লিখবেন দেখে নিন।"
+   ]
+  },
+  "ts": {
+   "title": "স্বাস্থ্য কার্ড কীভাবে পাবেন",
+   "sub": "সরকারি স্বাস্থ্যসেবায় নিবন্ধন করুন আর ডাক্তার বেছে নিন, A Posto-র সাথে ধাপে ধাপে।",
+   "caps": [
+    "«প্রক্রিয়া» খুলে সরকারি স্বাস্থ্যসেবা বেছে নিন",
+    "কোন কাগজপত্র নিতে হবে দেখুন",
+    "আপনার শহরের ASL-এ অ্যাপয়েন্টমেন্ট নিন",
+    "«এই প্রক্রিয়া শুরু করুন» চেপে প্রতিটি ধাপে চিহ্ন দিন",
+    "শেষে কার্ড পাবেন আর ডাক্তার বেছে নেবেন",
+    "সরকারি ফর্মগুলো ডাউনলোড করুন"
+   ],
+   "say": [
+    "ইতালিতে স্বাস্থ্য কার্ড কীভাবে পাবেন, A Posto-র সাথে ধাপে ধাপে।",
+    "প্রক্রিয়া অংশ খুলে সরকারি স্বাস্থ্যসেবা বেছে নিন।",
+    "কোন কাগজপত্র নিতে হবে দেখে নিন।",
+    "আপনার শহরের ASL-এ অ্যাপয়েন্টমেন্ট নিন।",
+    "«এই প্রক্রিয়া শুরু করুন» চাপুন, আর প্রতিটি ধাপে চিহ্ন দিন।",
+    "শেষে আপনি কার্ড পাবেন আর পারিবারিক ডাক্তার বেছে নেবেন।",
+    "আর সরকারি ফর্মগুলো ডাউনলোড করতে পারবেন।"
+   ]
+  },
+  "a31": {
+   "title": "৩১ ধারা, ধাপে ধাপে",
+   "sub": "নাবালক সন্তানের কল্যাণে ইতালিতে থাকার অনুমতি, A Posto-র সাথে ব্যাখ্যা।",
+   "caps": [
+    "«প্রক্রিয়া» খুলে ৩১ ধারা বেছে নিন",
+    "আপনার শহরে কোথায় আবেদন করবেন দেখুন",
+    "«এই প্রক্রিয়া শুরু করুন» চেপে প্রতিটি ধাপে চিহ্ন দিন",
+    "আগে বিনামূল্যে পরামর্শ, তারপর কিশোর আদালত",
+    "কী নিতে হবে আর খরচ কত দেখুন",
+    "এই অনুমতি দিয়ে যে সহায়তা চাইতে পারেন"
+   ],
+   "say": [
+    "৩১ ধারা: সন্তানের কল্যাণে ইতালিতে থাকার অনুমতি, A Posto-র সাথে ব্যাখ্যা।",
+    "প্রক্রিয়া অংশ খুলে ৩১ ধারা বেছে নিন।",
+    "আপনার শহরে কোথায় আবেদন করবেন দেখে নিন।",
+    "«এই প্রক্রিয়া শুরু করুন» চাপুন, আর প্রতিটি ধাপে চিহ্ন দিন।",
+    "আগে বিনামূল্যে পরামর্শ নিন, তারপর কিশোর আদালতে আবেদন করুন।",
+    "কী নিতে হবে আর খরচ কত, দেখে নিন।",
+    "আর এই অনুমতি দিয়ে কোন সহায়তা চাইতে পারেন, জেনে নিন।"
+   ]
+  },
+  "ig": {
+   "title": "ইতালিতে আপনার প্রথম মাস",
+   "sub": "ইন্টিগ্রেশন গাইড, আপনার কনস্যুলেট আর নিরাপদে রাখা কাগজপত্র, A Posto অ্যাপের সাথে।",
+   "caps": [
+    "হোম স্ক্রিনে আছে আপনার «ইন্টিগ্রেশন গাইড»",
+    "প্রতিটি ধাপ খুলুন: আশ্রয়, SPID, ইতালিয়ান স্কুল, ISEE আর ব্যাংক",
+    "প্রতিটি ধাপ শেষ হলে চিহ্ন দিন",
+    "আপনার দেশের কনস্যুলেট খুঁজুন",
+    "ঠিকানা, ফোন, অ্যাপয়েন্টমেন্ট আর আপনার শহরের সবচেয়ে কাছেরটি",
+    "আর আপনার কাগজপত্র ফোনেই সংরক্ষিত ও এনক্রিপ্টেড"
+   ],
+   "say": [
+    "ইতালিতে আপনার প্রথম মাস, A Posto অ্যাপের সাথে।",
+    "হোম স্ক্রিনে আছে আপনার ইন্টিগ্রেশন গাইড।",
+    "প্রতিটি ধাপ খুলুন: আশ্রয়, SPID, ইতালিয়ান ক্লাস, ISEE আর ব্যাংক অ্যাকাউন্ট।",
+    "প্রতিটি ধাপ শেষ হলে চিহ্ন দিন।",
+    "আপনার দেশের কনস্যুলেট খুঁজুন।",
+    "ঠিকানা, ফোন, অ্যাপয়েন্টমেন্ট, আর আপনার শহরের সবচেয়ে কাছের কনস্যুলেট।",
+    "আর আপনার কাগজপত্র ফোনেই সংরক্ষিত ও এনক্রিপ্টেড।"
+   ]
+  }
+ }
+}

@@ -12,10 +12,10 @@
     "integracion": false
   },
   "en": {
-    "tessera-sanitaria": false,
-    "codice-fiscale": false,
-    "articolo-31": false,
-    "integracion": false
+    "tessera-sanitaria": true,
+    "codice-fiscale": true,
+    "articolo-31": true,
+    "integracion": true
   },
   "fr": {
     "tessera-sanitaria": false,
@@ -24,10 +24,10 @@
     "integracion": false
   },
   "ar": {
-    "tessera-sanitaria": false,
-    "codice-fiscale": false,
-    "articolo-31": false,
-    "integracion": false
+    "tessera-sanitaria": true,
+    "codice-fiscale": true,
+    "articolo-31": true,
+    "integracion": true
   },
   "ro": {
     "tessera-sanitaria": false,
@@ -48,9 +48,9 @@
     "integracion": false
   },
   "bn": {
-    "tessera-sanitaria": false,
-    "codice-fiscale": false,
-    "articolo-31": false,
-    "integracion": false
+    "tessera-sanitaria": true,
+    "codice-fiscale": true,
+    "articolo-31": true,
+    "integracion": true
   }
 }
