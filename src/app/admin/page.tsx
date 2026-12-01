@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient, supabaseConfigured } from "@/lib/supabase/server";
-import { adminSignOut, deleteContent, deleteSponsor, dismissReports, setHidden, toggleSponsor } from "./actions";
+import { adminSignOut, deleteContent, deleteNews, deleteSponsor, dismissReports, setHidden, setNewsPublished, toggleSponsor } from "./actions";
+import { NewsForm } from "./NewsForm";
 import { SponsorForm } from "./SponsorForm";
 import { AdminLogin } from "./AdminLogin";
 
@@ -50,14 +51,17 @@ export default async function AdminPage() {
     );
   }
 
-  const [{ data: statsData }, { data: reportsData }, { data: sponsors }, { data: usageData }, { data: forumData }] = await Promise.all([
+  const [{ data: statsData }, { data: reportsData }, { data: sponsors }, { data: usageData }, { data: forumData }, { data: newsData }] = await Promise.all([
     supabase.rpc("admin_stats"),
     supabase.from("forum_reports").select("id, post_id, comment_id, reason, created_at").order("created_at", { ascending: false }).limit(200),
     supabase.from("sponsors").select("id, title, body, cta, url, placement, active, clicks, created_at").order("created_at", { ascending: false }),
     supabase.rpc("admin_usage"),
     // Encargado del foro: todas las preguntas recientes con su número de respuestas.
     supabase.from("forum_posts").select("id, title, body, author_name, category, hidden, created_at, forum_comments(count)").order("created_at", { ascending: false }).limit(40),
+    supabase.from("news").select("id, title, body, source_name, source_url, video_url, published, published_at, created_at").order("created_at", { ascending: false }).limit(30),
   ]);
+  const news = (newsData ?? []) as { id: number; title: string; body: string; source_name: string; source_url: string; video_url: string | null; published: boolean; published_at: string | null; created_at: string }[];
+  const drafts = news.filter((n) => !n.published).length;
   const forum = ((forumData ?? []) as { id: number; title: string; body: string; author_name: string; category: string; hidden: boolean; created_at: string; forum_comments?: { count: number }[] }[]).map(({ forum_comments, ...p }) => ({ ...p, answers: forum_comments?.[0]?.count ?? 0 }));
   const unanswered = forum.filter((p) => p.answers === 0 && !p.hidden).length;
   const usage = usageData as Usage | null;
@@ -173,6 +177,56 @@ export default async function AdminPage() {
             ))}
           </ul>
         )}
+      </section>
+
+      <section data-testid="admin-news">
+        <h2 className="text-xl font-semibold">
+          Novedades {drafts > 0 && <span className="ml-2 rounded-full bg-danger px-2 py-0.5 text-sm text-white">{drafts} por revisar</span>}
+        </h2>
+        <p className="mt-1 text-sm text-muted">
+          Noticias útiles con su fuente oficial. Los borradores no los ve nadie hasta que pulsas «Publicar». Comprueba siempre la fuente antes de publicar.
+        </p>
+        <ul className="mt-3 space-y-2">
+          {news.map((n) => (
+            <li key={n.id} className="card space-y-2 text-sm" data-testid="admin-news-item">
+              <p className="font-semibold">
+                {n.title} <span className="font-normal text-muted">· {n.published ? `publicada ${new Date(n.published_at ?? n.created_at).toLocaleDateString("es")}` : "borrador"}</span>
+              </p>
+              <p className="whitespace-pre-line text-muted">{n.body}</p>
+              <p className="text-xs">
+                Fuente:{" "}
+                <a href={n.source_url} target="_blank" rel="noopener noreferrer" className="underline">
+                  {n.source_name}
+                </a>
+                {n.video_url && (
+                  <>
+                    {" · "}
+                    <a href={n.video_url} target="_blank" rel="noopener noreferrer" className="underline">
+                      vídeo
+                    </a>
+                  </>
+                )}
+              </p>
+              <div className="flex gap-2">
+                <form action={setNewsPublished}>
+                  <input type="hidden" name="id" value={n.id} />
+                  <input type="hidden" name="published" value={String(!n.published)} />
+                  <button className={n.published ? "btn-ghost py-1.5" : "btn py-1.5"}>{n.published ? "Retirar" : "Publicar"}</button>
+                </form>
+                <form action={deleteNews}>
+                  <input type="hidden" name="id" value={n.id} />
+                  <button className="btn-ghost border-danger py-1.5 text-danger">Borrar</button>
+                </form>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <details className="card mt-3">
+          <summary className="cursor-pointer font-semibold">Escribir una novedad a mano</summary>
+          <div className="mt-3">
+            <NewsForm />
+          </div>
+        </details>
       </section>
 
       <section>

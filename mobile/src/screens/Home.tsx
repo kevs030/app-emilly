@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, Landmark, ArrowRight, Bell, BellRing, Calculator, CalendarDays, FolderLock, IdCard, ScanText, CircleCheckBig, Clock, HandCoins, MapPin, Scale, Search, Sparkles, Sprout } from "lucide-react";
+import { BriefcaseBusiness, Landmark, Newspaper, ArrowRight, Bell, BellRing, Calculator, CalendarDays, FolderLock, IdCard, ScanText, CircleCheckBig, Clock, HandCoins, MapPin, Scale, Search, Sparkles, Sprout } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { getGuide, guides } from "@/content/guides";
@@ -26,6 +26,9 @@ import { useT9 } from "~/ui/modules/ModuleBlocks";
 import { JB } from "~/content/modules/jobs";
 import { chosenCity, matchCity } from "~/lib/jobs";
 import { countToday } from "~/lib/jobsApi";
+import { NW } from "~/content/modules/news";
+import { homeNews, lastSeenNews, newsText, type News as NewsItem } from "~/lib/news";
+import { loadNews } from "~/lib/newsApi";
 
 function ProgressBar({ percent, label }: { percent: number; label: string }) {
   return (
@@ -58,6 +61,32 @@ function ProcedureCard({ p }: { p: Procedure }) {
 }
 
 type Shortcut = { icon: typeof Search; label: StringKey; to: string };
+
+/** «Nuevo: …»: la última novedad publicada que aún no has visto (últimos 14 días). */
+function NewsCard() {
+  const { x: x9, lang } = useT9();
+  const [n, setN] = useState<NewsItem | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void loadNews(1).then((r) => alive && r && setN(homeNews(r, lastSeenNews())));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  if (!n) return null;
+  return (
+    <Link to="/news" className="card flex items-center gap-3 border-gold/60" data-testid="home-news">
+      <span className="icon-tile shrink-0">
+        <Newspaper size={22} aria-hidden />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[12px] font-bold uppercase tracking-wider text-terracotta-deep">{x9(NW.isNew)}</span>
+        <span className="block font-semibold">{newsText(n, lang).title}</span>
+      </span>
+      <ArrowRight size={20} className="shrink-0 text-terracotta rtl:rotate-180" aria-hidden />
+    </Link>
+  );
+}
 
 /** «12 nuevas ofertas hoy en Milano»: solo si hay ciudad y ofertas de hoy. */
 function JobsTodayCard({ profileCity }: { profileCity?: string | null }) {
@@ -172,6 +201,7 @@ export function Home() {
           </Link>
         </div>
 
+        <NewsCard />
         <JobsTodayCard profileCity={profile?.city} />
 
         {/* Perfil gradual: solo pedimos el nombre, y solo si falta. */}

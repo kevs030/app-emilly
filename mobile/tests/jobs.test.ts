@@ -81,3 +81,24 @@ describe("Empleo: textos en los 9 idiomas", () => {
     for (const [k, t] of Object.entries(JB)) for (const { code } of UI_LANGS) expect(t[code]?.trim(), `${k}.${code}`).toBeTruthy();
   });
 });
+
+import { homeNews, newsText, type News } from "~/lib/news";
+import { NW } from "~/content/modules/news";
+describe("Novedades", () => {
+  const n = (id: number, daysAgo: number, tr = {}): News => ({ id, title: "Título ES", body: "Texto en español", source_name: "Ministero", source_url: "https://www.interno.gov.it/x", video_url: null, translations: tr, published_at: new Date(Date.now() - daysAgo * 86400000).toISOString() });
+  it("usa la traducción si existe; si no, el español", () => {
+    expect(newsText(n(1, 0, { en: { title: "EN title", body: "EN body" } }), "en")).toEqual({ title: "EN title", body: "EN body", translated: true });
+    expect(newsText(n(1, 0), "en").title).toBe("Título ES");
+    expect(newsText(n(1, 0), "en").translated).toBe(false);
+    expect(newsText(n(1, 0), "es").translated).toBe(true);
+  });
+  it("tarjeta del inicio: solo la más reciente, sin ver y de menos de 14 días", () => {
+    expect(homeNews([n(5, 1), n(4, 2)], 0)?.id).toBe(5);
+    expect(homeNews([n(5, 1)], 5)).toBeNull();
+    expect(homeNews([n(5, 20)], 0)).toBeNull();
+    expect(homeNews([], 0)).toBeNull();
+  });
+  it("textos en los 9 idiomas (salvo el aviso «solo en español» en español)", () => {
+    for (const [k, t] of Object.entries(NW)) for (const { code } of UI_LANGS) if (!(k === "onlyEs" && code === "es")) expect(t[code]?.trim(), `${k}.${code}`).toBeTruthy();
+  });
+});

@@ -86,3 +86,41 @@ export async function adminSignOut() {
   await supabase.auth.signOut();
   redirect("/admin");
 }
+
+// ── Novedades: el administrador las crea o revisa los borradores y las publica. ──
+const NewsSchema = z.object({
+  title: z.string().trim().min(5).max(120),
+  body: z.string().trim().min(20).max(1200),
+  source_name: z.string().trim().min(2).max(80),
+  source_url: z.url({ protocol: /^https$/ }).max(500),
+  video_url: z.union([z.literal(""), z.url({ protocol: /^https$/ }).max(500)]).transform((v) => v || null),
+  publish: z.literal("on").optional(),
+});
+
+export type NewsState = { ok?: boolean; error?: string };
+
+export async function createNews(_prev: NewsState, form: FormData): Promise<NewsState> {
+  const parsed = NewsSchema.safeParse(Object.fromEntries(form));
+  if (!parsed.success) return { error: "Revisa los campos: la fuente debe ser un enlace https:// y el texto tener entre 20 y 1200 letras." };
+  const { publish, ...row } = parsed.data;
+  const supabase = await staff("admin");
+  const { error } = await supabase.from("news").insert({ ...row, published: Boolean(publish), published_at: publish ? new Date().toISOString() : null });
+  if (error) return { error: "No se pudo guardar la novedad." };
+  revalidatePath("/admin");
+  return { ok: true };
+}
+
+export async function setNewsPublished(form: FormData) {
+  const id = Id.parse(form.get("id"));
+  const published = form.get("published") === "true";
+  const supabase = await staff("admin");
+  await supabase.from("news").update({ published, published_at: published ? new Date().toISOString() : null }).eq("id", id);
+  revalidatePath("/admin");
+}
+
+export async function deleteNews(form: FormData) {
+  const id = Id.parse(form.get("id"));
+  const supabase = await staff("admin");
+  await supabase.from("news").delete().eq("id", id);
+  revalidatePath("/admin");
+}

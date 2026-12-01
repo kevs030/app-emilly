@@ -1,4 +1,6 @@
-import { BellRing, CalendarDays, FileText, IdCard, MessageCircleReply } from "lucide-react";
+import { BellRing, CalendarDays, ChevronRight, FileText, IdCard, MessageCircleReply, Newspaper } from "lucide-react";
+import { NW } from "~/content/modules/news";
+import { useT9 } from "~/ui/modules/ModuleBlocks";
 import { useForumActivity } from "~/lib/forumActivity";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -20,6 +22,7 @@ function daysFrom(today: string, date: string) {
 /** Centro de avisos: fechas próximas que la persona guardó, y ajustes de los avisos del teléfono. */
 export function Notifications() {
   const { t, lang } = useLang();
+  const { x: x9 } = useT9();
   const { user, profile } = useAuth();
   const { reminders, available } = usePersonal();
   const [docs, setDocs] = useState<Doc[]>([]);
@@ -54,6 +57,11 @@ export function Notifications() {
 
   return (
     <Screen title={t("notifications")} back help="notifications">
+      <Link to="/news" className="card mb-6 flex items-center gap-3" data-testid="notif-news">
+        <Newspaper size={22} className="shrink-0 text-terracotta" aria-hidden />
+        <span className="flex-1 font-semibold">{x9(NW.title)}</span>
+        <ChevronRight size={18} className="shrink-0 text-ink-soft rtl:rotate-180" aria-hidden />
+      </Link>
       {forum && forum.replies.length > 0 && (
         <section className="mb-6" data-testid="notif-replies">
           <h2 className="mb-3 text-lg font-bold">{t("community")}</h2>

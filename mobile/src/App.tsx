@@ -28,6 +28,7 @@ import { Benefits } from "~/screens/Benefits";
 import { Consulates } from "~/screens/Consulates";
 import { Work } from "~/screens/Work";
 import { Jobs, JobsGuide } from "~/screens/Jobs";
+import { News } from "~/screens/News";
 import { GuideDetail, Guides } from "~/screens/Guides";
 import { Home } from "~/screens/Home";
 import { NewPassword, ResetPassword } from "~/screens/Password";
@@ -187,6 +188,7 @@ export function App() {
               <Route path="/work" element={<Work />} />
               <Route path="/jobs" element={<Jobs />} />
               <Route path="/jobs/guide" element={<JobsGuide />} />
+              <Route path="/news" element={<News />} />
               <Route path="/support" element={<Support />} />
               <Route path="/permit-status" element={<PermitStatus />} />
             </Route>
