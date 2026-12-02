@@ -39,18 +39,28 @@ export function useCaptcha(lang: string): { node: ReactNode; token: string | und
   const box = useRef<HTMLDivElement>(null);
   const widget = useRef<string | null>(null);
   const [token, setToken] = useState<string | undefined>(undefined);
+  // Si el recuadro no carga (sin conexión con Cloudflare, dominio no autorizado…) no se bloquea el botón:
+  // quien decide es Supabase en el servidor. Así activar la clave nunca deja a nadie fuera.
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (!captchaEnabled) return;
     let alive = true;
     void loadTurnstile().then((ts) => {
-      if (!alive || !ts || !box.current || widget.current) return;
+      if (!alive || !box.current || widget.current) return;
+      if (!ts) return setFailed(true);
       widget.current = ts.render(box.current, {
         sitekey: SITE_KEY,
         language: lang,
-        callback: (t: string) => setToken(t),
+        callback: (t: string) => {
+          setFailed(false);
+          setToken(t);
+        },
         "expired-callback": () => setToken(undefined),
-        "error-callback": () => setToken(undefined),
+        "error-callback": () => {
+          setToken(undefined);
+          setFailed(true);
+        },
       });
     });
     return () => {
@@ -66,5 +76,5 @@ export function useCaptcha(lang: string): { node: ReactNode; token: string | und
     if (widget.current && window.turnstile) window.turnstile.reset(widget.current);
   }, []);
 
-  return { node: captchaEnabled ? <div ref={box} className="flex min-h-[65px] justify-center" /> : null, token, ready: !captchaEnabled || Boolean(token), reset };
+  return { node: captchaEnabled ? <div ref={box} className="flex min-h-[65px] justify-center" /> : null, token, ready: !captchaEnabled || Boolean(token) || failed, reset };
 }
