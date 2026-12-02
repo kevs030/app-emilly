@@ -3,7 +3,7 @@ import { supabase } from "./supabase";
 export const FORUM_CATEGORIES = ["permesso", "lavoro", "casa", "salute", "famiglia", "bonus", "cittadinanza", "altro"] as const;
 export type ForumCategory = (typeof FORUM_CATEGORIES)[number];
 export type Post = { id: number; author_id: string; author_name: string; category: ForumCategory; title: string; body: string; created_at: string };
-export type Comment = { id: number; author_id: string; author_name: string; body: string; created_at: string };
+export type Comment = { id: number; author_id: string | null; author_name: string; body: string; created_at: string };
 
 const POST = "id, author_id, author_name, category, title, body, created_at";
 

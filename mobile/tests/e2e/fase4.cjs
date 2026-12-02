@@ -41,23 +41,11 @@ const SUPA = "https://emuyxcrtkfqizavslwfj.supabase.co";
   {
     const { p, db, login } = await makeApp(br, errs);
     Object.assign(db.profile, { permit_type: "nessuno", permit_expiry: null, has_children: true, consent_personalization: false });
-    // Documento antiguo guardado en el servidor por una versión anterior
-    const legacy = { id: 7, title: "Pasaporte", kind: "identita", storage_path: "u1/old.jpg", mime: "image/jpeg", expires_on: "2030-01-01", analysis: null, analysis_lang: null, created_at: "2026-10-01T10:00:00Z" };
-    const server = { docs: [legacy], files: new Map([["u1/old.jpg", Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4])]]) };
+    // La app ya no debe pedir nada al almacén antiguo de documentos del servidor (eliminado).
+    const legacyCalls = [];
+    await p.route(`${SUPA}/rest/v1/documents*`, (r) => { legacyCalls.push(r.request().url()); return r.fulfill({ status: 404, headers: { "access-control-allow-origin": "*" } }); });
+    await p.route(`${SUPA}/storage/v1/**`, (r) => { legacyCalls.push(r.request().url()); return r.fulfill({ status: 404, headers: { "access-control-allow-origin": "*" } }); });
     const assistantBodies = [];
-    await p.route(`${SUPA}/rest/v1/documents*`, (r) => {
-      const m = r.request().method(); const u = new URL(r.request().url());
-      if (m === "DELETE") { const id = Number((u.searchParams.get("id") || "").replace("eq.", "")); server.docs = server.docs.filter((d) => d.id !== id); return r.fulfill({ status: 204, headers: { "access-control-allow-origin": "*" } }); }
-      return r.fulfill({ status: 200, headers: { "access-control-allow-origin": "*", "content-type": "application/json" }, body: JSON.stringify(server.docs) });
-    });
-    await p.route(`${SUPA}/storage/v1/**`, (r) => {
-      const req = r.request(); const path = new URL(req.url()).pathname.replace("/storage/v1/object/", "");
-      const h = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
-      if (req.method() === "OPTIONS") return r.fulfill({ status: 204, headers: h });
-      if (req.method() === "GET" && path.startsWith("documents/")) { const f = server.files.get(path.replace("documents/", "")); return f ? r.fulfill({ status: 200, headers: { ...h, "content-type": "image/jpeg" }, body: f }) : r.fulfill({ status: 404, headers: h }); }
-      if (req.method() === "DELETE") { JSON.parse(req.postData()).prefixes.forEach((k) => server.files.delete(k)); return r.fulfill({ status: 200, headers: { ...h, "content-type": "application/json" }, body: "[]" }); }
-      return r.fulfill({ status: 400, headers: h });
-    });
     await p.route("**/api/assistant", async (r) => {
       if (r.request().method() === "OPTIONS") return r.fulfill({ status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" } });
       assistantBodies.push(JSON.parse(r.request().postData()));
@@ -73,15 +61,10 @@ const SUPA = "https://emuyxcrtkfqizavslwfj.supabase.co";
     check("expediente: muestra la situación guardada en el teléfono", (await p.locator("#permit").inputValue()) === "nessuno" && (await p.locator("#children").inputValue()) === "yes");
     check("expediente: explica que se guarda solo en el teléfono", (await p.locator("text=solo en este teléfono").count()) >= 1);
 
-    await p.goto(ORIGIN + PREFIX + "/documents"); await p.waitForSelector("li.card");
+    await p.goto(ORIGIN + PREFIX + "/documents"); await p.waitForSelector("text=solo en este teléfono, cifrados");
     await p.waitForTimeout(300);
-    const copies = await p.locator("li.card", { hasText: "Pasaporte" }).count();
-    check("migración: el documento antiguo se copia al teléfono (una sola vez)", copies === 1, `copias: ${copies}`);
-    check("migración: después se borra del servidor (archivo y ficha)", server.docs.length === 0 && server.files.size === 0, JSON.stringify({ docs: server.docs.length, files: server.files.size }));
     check("documentos: el texto ya no habla de servidor", (await p.locator("text=solo en este teléfono, cifrados").count()) >= 1);
-    await p.goto(ORIGIN + PREFIX + "/documents"); await p.waitForSelector("li.card");
-    await p.waitForTimeout(300);
-    check("migración: no se duplica al volver a entrar", (await p.locator("li.card", { hasText: "Pasaporte" }).count()) === 1);
+    check("documentos: no se contacta el almacén antiguo del servidor", legacyCalls.length === 0, legacyCalls.join(" "));
 
     await p.goto(ORIGIN + PREFIX + "/assistant"); await p.waitForSelector("textarea");
     await p.fill("textarea", "¿Qué hago?"); await p.click('button[aria-label="Enviar"]'); await p.waitForSelector("text=Hola.");

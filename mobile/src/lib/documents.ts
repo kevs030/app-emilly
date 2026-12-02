@@ -1,5 +1,3 @@
-import { supabase } from "./supabase";
-
 /**
  * «Mis documentos» se guardan SOLO en este teléfono, cifrados.
  *
@@ -8,8 +6,6 @@ import { supabase } from "./supabase";
  *   el de la app, puede leerla y enviarla a otro sitio.
  * - Nada se sube a nuestro servidor. Si se pierde el teléfono o se borra la app, los documentos se
  *   pierden: el original en papel sigue siendo el que vale.
- * - Los documentos que se guardaron en el servidor con versiones anteriores se copian aquí y,
- *   solo después de copiarlos bien, se borran del servidor.
  * - Leer un documento con la IA envía la imagen en ese momento, con confirmación previa; no se guarda.
  */
 
@@ -88,7 +84,6 @@ async function rowsOf(userId: string): Promise<Row[]> {
 /** Documentos de esta cuenta en este teléfono. null = el almacenamiento local no está disponible. */
 export async function listDocuments(userId: string): Promise<Doc[] | null> {
   try {
-    await migrateFromServer(userId);
     return (await rowsOf(userId)).map(strip);
   } catch {
     return null;
@@ -160,33 +155,5 @@ export async function removeAllFiles(userId: string): Promise<boolean> {
     return true;
   } catch {
     return false;
-  }
-}
-
-/* ---------- documentos antiguos guardados en el servidor ---------- */
-
-type ServerDoc = { id: number; title: string; kind: DocKind; storage_path: string; mime: string; expires_on: string | null; analysis: string | null; analysis_lang: string | null; created_at: string };
-
-/** Copia al teléfono los documentos de versiones anteriores y los borra del servidor tras copiarlos. */
-let migrating: Promise<void> | null = null;
-export function migrateFromServer(userId: string): Promise<void> {
-  // Si varias pantallas lo piden a la vez, se hace una sola vez.
-  migrating ??= migrate(userId).finally(() => (migrating = null));
-  return migrating;
-}
-
-async function migrate(userId: string): Promise<void> {
-  const { data, error } = await supabase.from("documents").select("id, title, kind, storage_path, mime, expires_on, analysis, analysis_lang, created_at");
-  if (error || !data?.length) return; // sin tabla o sin documentos antiguos: nada que hacer
-  const copied = new Set((await rowsOf(userId)).map((r) => r.legacy_id));
-  for (const d of data as ServerDoc[]) {
-    if (!copied.has(d.id)) {
-      const file = await supabase.storage.from("documents").download(d.storage_path);
-      if (file.error || !file.data) continue; // se reintentará la próxima vez
-      const copy = await addDocument(userId, file.data, d.mime, { title: d.title, kind: d.kind, expires_on: d.expires_on, analysis: d.analysis ?? undefined, analysis_lang: d.analysis_lang ?? undefined, created_at: d.created_at, legacy_id: d.id });
-      if (!copy) continue;
-    }
-    const removed = await supabase.storage.from("documents").remove([d.storage_path]);
-    if (!removed.error) await supabase.from("documents").delete().eq("id", d.id);
   }
 }

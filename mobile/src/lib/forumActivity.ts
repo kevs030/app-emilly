@@ -68,7 +68,7 @@ export async function loadForumActivity(uid: string): Promise<ForumActivity | nu
       .from("forum_comments")
       .select("post_id, author_name, author_id, created_at")
       .in("post_id", ids)
-      .neq("author_id", uid)
+      .or(`author_id.is.null,author_id.neq.${uid}`) // las respuestas automáticas no tienen autor
       .eq("hidden", false)
       .gt("created_at", seen("replies", uid))
       .order("created_at", { ascending: false })
