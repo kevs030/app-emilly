@@ -160,7 +160,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <div>
               <p className="font-semibold">{f.explore}</p>
               <ul className="mt-2 space-y-1 text-muted">
-                {[...nav, ...info.slice(1, 3)].map((n) => (
+                {[...nav, ...info].filter((n, i, all) => n.href !== "/documentos" && n.href !== "/sobre" && n.href !== "/privacidad" && all.findIndex((x) => x.href === n.href) === i).map((n) => (
                   <li key={n.href}>
                     <Link href={n.href} className="hover:text-brand">
                       {n.label}
