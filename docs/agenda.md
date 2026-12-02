@@ -33,7 +33,7 @@ Reglas del agente:
 
 ### Viernes 4 de diciembre
 - [ ] Vercel → Settings → Environment Variables: crear `CRON_SECRET` y `SUPABASE_SERVICE_ROLE_KEY`; después «Redeploy».
-- [ ] Activar la verificación en dos pasos en GitHub, Vercel, Supabase y Gmail.
+- [x] Activar la verificación en dos pasos en GitHub, Vercel, Supabase y Gmail (hecho 2/12; Supabase ya la tenía).
 
 ### Sábado 5 de diciembre
 - [ ] Decidir la fuente de ofertas de empleo: registrarse en it.jooble.org/api/about (gratis) y poner `JOOBLE_API_KEY` en Vercel.
