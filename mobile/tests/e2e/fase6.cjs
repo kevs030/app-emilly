@@ -64,6 +64,17 @@ const PREFIX = process.env.APP_PREFIX || "";
   await p.reload(); await p.waitForSelector("h1"); await p.click('[data-testid="tutorial-open"]');
   check("vídeo: en el idioma elegido (ucraniano), con sus subtítulos", /\/video\/tutorial-uk\.mp4$/.test(await p.locator("video").getAttribute("src")) && (await p.locator('video track[srclang="uk"]').count()) === 1);
   await p.evaluate(() => localStorage.setItem("aposto:lang", "es"));
+
+  // Compartir A Posto: WhatsApp con mensaje y enlace a /descargar, y copiar enlace
+  await p.reload(); await p.waitForSelector('[data-testid="share-app"]');
+  const wa = await p.locator('[data-testid="share-whatsapp"]').getAttribute("href");
+  check("compartir: WhatsApp con mensaje en el idioma y enlace a /descargar", wa.startsWith("https://wa.me/?text=") && decodeURIComponent(wa).includes("Te recomiendo A Posto") && decodeURIComponent(wa).includes("https://www.apostoapp.app/descargar"));
+  await p.evaluate(() => { window.__copied = null; Object.defineProperty(navigator, "clipboard", { value: { writeText: async (t) => { window.__copied = t; } }, configurable: true }); });
+  await p.click('[data-testid="share-copy"]');
+  await p.waitForFunction(() => window.__copied !== null);
+  check("compartir: «Copiar enlace» copia mensaje + enlace y lo confirma", (await p.evaluate(() => window.__copied)).endsWith("https://www.apostoapp.app/descargar") && (await p.locator('[data-testid="share-copy"]').innerText()).includes("Enlace copiado"));
+  await p.goto(ORIGIN + PREFIX + "/"); await p.waitForSelector("text=Hola, Ana");
+  check("compartir: también al final del inicio", (await p.locator('[data-testid="share-app"]').count()) === 1);
   const guest = await makeApp(br, errs);
   await guest.p.goto(ORIGIN + PREFIX + "/welcome"); await guest.p.waitForSelector("#langs-title");
   check("portada: sin vídeo al entrar", (await guest.p.locator("video").count()) === 0);

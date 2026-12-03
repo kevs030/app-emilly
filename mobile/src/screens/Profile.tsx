@@ -1,3 +1,4 @@
+import { ShareApp } from "~/ui/ShareApp";
 import { Mail, Smartphone } from "lucide-react";
 import { APP } from "@/config/app";
 import { useState } from "react";
@@ -177,6 +178,7 @@ export function Profile() {
           {t("howItWorks")}
         </Link>
         <TutorialVideo collapsed />
+        <ShareApp />
         <Link to="/data" className="btn btn-secondary">
           {t("myData")}
         </Link>

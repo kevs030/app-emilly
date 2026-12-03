@@ -29,6 +29,7 @@ import { countToday } from "~/lib/jobsApi";
 import { NW } from "~/content/modules/news";
 import { homeNews, lastSeenNews, newsText, type News as NewsItem } from "~/lib/news";
 import { loadNews } from "~/lib/newsApi";
+import { ShareApp } from "~/ui/ShareApp";
 
 function ProgressBar({ percent, label }: { percent: number; label: string }) {
   return (
@@ -444,6 +445,7 @@ export function Home() {
             </ul>
           </section>
         )}
+        <ShareApp />
         {/* Paisaje italiano al final del inicio: decorativo */}
         <Landscape className="-mx-5 -mb-6 w-[calc(100%+2.5rem)] max-w-none" />
       </div>

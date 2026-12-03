@@ -56,7 +56,7 @@ Reglas del agente:
 - [ ] Crear el primer patrocinador en /admin (o un anuncio de la propia A Posto).
 
 ### Viernes 11 de diciembre
-- [ ] (Claude) Botón «Compartir A Posto» en la app y preparación de la web para Google (Search Console).
+- [x] (Claude) Botón «Compartir A Posto» en la app y preparación de la web para Google (Search Console). (hecho 3/12: botón en Inicio y Perfil; /descargar en el idioma más cercano.)
 - [x] Dar de alta apostoapp.app en Google Search Console (Claude da los pasos). (hecho 3/12: ya estaba como propiedad de dominio; sitemap enviado y 4 páginas pedidas.)
 
 ### Sábado 12 de diciembre
