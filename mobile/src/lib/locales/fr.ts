@@ -505,5 +505,4 @@ export const fr: Locale = {
   // Vídeo tutorial
   tutorialTitle: "Voyez comment l'utiliser (1 minute)",
   tutorialHint: "Vidéo avec voix et sous-titres. Elle ne se télécharge que si vous la lancez (environ 5 Mo).",
-  tutorialLangNote: "Vidéo en espagnol, sous-titrée.",
 };

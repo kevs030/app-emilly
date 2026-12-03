@@ -59,6 +59,11 @@ const PREFIX = process.env.APP_PREFIX || "";
   const v = p.locator("video");
   check("vídeo: no se descarga hasta pulsar «reproducir»", (await v.getAttribute("preload")) === "none" && /\/video\/tutorial-es\.mp4$/.test(await v.getAttribute("src")));
   check("vídeo: con imagen de portada y subtítulos", /tutorial-es\.jpg$/.test(await v.getAttribute("poster")) && (await p.locator('video track[kind="captions"]').count()) === 1);
+  // En otro idioma, el vídeo y los subtítulos son los de ese idioma
+  await p.evaluate(() => localStorage.setItem("aposto:lang", "uk"));
+  await p.reload(); await p.waitForSelector("h1"); await p.click('[data-testid="tutorial-open"]');
+  check("vídeo: en el idioma elegido (ucraniano), con sus subtítulos", /\/video\/tutorial-uk\.mp4$/.test(await p.locator("video").getAttribute("src")) && (await p.locator('video track[srclang="uk"]').count()) === 1);
+  await p.evaluate(() => localStorage.setItem("aposto:lang", "es"));
   const guest = await makeApp(br, errs);
   await guest.p.goto(ORIGIN + PREFIX + "/welcome"); await guest.p.waitForSelector("#langs-title");
   check("portada: sin vídeo al entrar", (await guest.p.locator("video").count()) === 0);

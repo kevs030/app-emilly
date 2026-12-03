@@ -505,5 +505,4 @@ export const bn: Locale = {
   // Vídeo tutorial
   tutorialTitle: "কীভাবে ব্যবহার করবেন দেখুন (১ মিনিট)",
   tutorialHint: "কণ্ঠ ও সাবটাইটেলসহ ভিডিও। চালালেই শুধু ডাউনলোড হয় (প্রায় ৫ MB)।",
-  tutorialLangNote: "ভিডিওটি স্প্যানিশ ভাষায়, সাবটাইটেলসহ।",
 };

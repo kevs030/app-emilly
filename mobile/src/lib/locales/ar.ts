@@ -505,5 +505,4 @@ export const ar: Locale = {
   // Vídeo tutorial
   tutorialTitle: "شاهد كيفية الاستخدام (دقيقة واحدة)",
   tutorialHint: "فيديو بصوت وترجمة. لا يُنزَّل إلا إذا شغّلته (نحو 5 ميغابايت).",
-  tutorialLangNote: "الفيديو بالإسبانية مع ترجمة مكتوبة.",
 };

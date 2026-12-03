@@ -505,5 +505,4 @@ export const sq: Locale = {
   // Vídeo tutorial
   tutorialTitle: "Shikoni si përdoret (1 minutë)",
   tutorialHint: "Video me zë dhe titra. Shkarkohet vetëm nëse e luani (rreth 5 MB).",
-  tutorialLangNote: "Video në spanjisht, me titra.",
 };

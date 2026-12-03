@@ -505,5 +505,4 @@ export const ro: Locale = {
   // Vídeo tutorial
   tutorialTitle: "Vezi cum se folosește (1 minut)",
   tutorialHint: "Video cu voce și subtitrări. Se descarcă doar dacă îl pornești (circa 5 MB).",
-  tutorialLangNote: "Video în spaniolă, cu subtitrări.",
 };

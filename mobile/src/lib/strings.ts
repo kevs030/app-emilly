@@ -572,7 +572,6 @@ const S = {
   // Vídeo tutorial
   tutorialTitle: { es: "Mira cómo se usa (1 minuto)", it: "Guarda come si usa (1 minuto)", en: "See how to use it (1 minute)" },
   tutorialHint: { es: "Vídeo con voz y subtítulos. Solo se descarga si lo reproduces (unos 5 MB).", it: "Video con voce e sottotitoli. Si scarica solo se lo riproduci (circa 5 MB).", en: "Video with voice and subtitles. It only downloads if you play it (about 5 MB)." },
-  tutorialLangNote: { es: "Vídeo en español, con subtítulos.", it: "Video in spagnolo, con sottotitoli.", en: "Video in Spanish, with subtitles." },
 } satisfies Record<string, { es: string; it?: string; en?: string }>;
 
 export type StringKey = keyof typeof S;
