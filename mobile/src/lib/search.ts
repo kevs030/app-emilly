@@ -2,6 +2,7 @@ import { bonuses } from "@/content/bonuses";
 import { documents } from "@/content/documents";
 import { guides } from "@/content/guides";
 import type { L10n } from "@/content/types";
+import { lookup, type ContentDict } from "./contentI18n";
 
 export type SearchKind = "guide" | "benefit" | "form";
 export type SearchResult = { kind: SearchKind; id: string; title: string; snippet: string; to?: string; href?: string; score: number };
@@ -18,7 +19,8 @@ export function normalize(text: string): string {
     .trim();
 }
 
-const pick = (t: L10n, lang: ContentLang) => (lang === "it" ? (t.it ?? t.en) : t[lang]);
+let dict: ContentDict | null = null;
+const pick = (t: L10n, lang: ContentLang) => lookup(dict, t.en) ?? (lang === "it" ? (t.it ?? t.en) : t[lang]);
 /** Se busca en el idioma de la persona y también en italiano, porque los trámites tienen nombre italiano. */
 const both = (t: L10n, lang: ContentLang) => `${pick(t, lang)} ${t.it ?? ""}`;
 
@@ -56,15 +58,21 @@ function buildIndex(lang: ContentLang): Entry[] {
   ];
 }
 
-const cache = new Map<ContentLang, Entry[]>();
+const cache = new Map<string, Entry[]>();
 
 /** Buscador global sobre el contenido verificado: trámites, ayudas y formularios oficiales. */
-export function search(query: string, lang: ContentLang, limit = 20): SearchResult[] {
+export function search(query: string, lang: ContentLang, limit = 20, translations?: { lang: string; dict: ContentDict } | null): SearchResult[] {
   const words = normalize(query).split(" ").filter((w) => w.length >= 2);
   if (words.length === 0) return [];
-  if (!cache.has(lang)) cache.set(lang, buildIndex(lang));
+  const key = translations ? `${lang}:${translations.lang}` : lang;
+  if (!cache.has(key)) {
+    // Con traducciones, se indexa el texto traducido (y el italiano, como siempre).
+    dict = translations?.dict ?? null;
+    cache.set(key, buildIndex(lang));
+    dict = null;
+  }
   const out: SearchResult[] = [];
-  for (const { strong, weak, ...entry } of cache.get(lang)!) {
+  for (const { strong, weak, ...entry } of cache.get(key)!) {
     let score = 0;
     let all = true;
     for (const w of words) {

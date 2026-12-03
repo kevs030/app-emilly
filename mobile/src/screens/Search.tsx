@@ -15,11 +15,11 @@ const KIND: Record<SearchKind, { icon: typeof FileText; label: StringKey }> = {
 
 /** Buscador global: trámites, ayudas y formularios oficiales del contenido verificado. */
 export function Search() {
-  const { t, lang } = useLang();
+  const { t, lang, contentDict } = useLang();
   const { log } = usePersonal();
   const id = useId();
   const [q, setQ] = useState("");
-  const results = useMemo(() => search(q, CONTENT_LANG[lang]), [q, lang]);
+  const results = useMemo(() => search(q, CONTENT_LANG[lang], 20, contentDict ? { lang, dict: contentDict } : null), [q, lang, contentDict]);
   const typed = q.trim().length >= 2;
 
   return (
