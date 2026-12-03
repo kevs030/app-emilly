@@ -57,7 +57,7 @@ Reglas del agente:
 
 ### Viernes 11 de diciembre
 - [ ] (Claude) Botón «Compartir A Posto» en la app y preparación de la web para Google (Search Console).
-- [ ] Dar de alta apostoapp.app en Google Search Console (Claude da los pasos).
+- [x] Dar de alta apostoapp.app en Google Search Console (Claude da los pasos). (hecho 3/12: ya estaba como propiedad de dominio; sitemap enviado y 4 páginas pedidas.)
 
 ### Sábado 12 de diciembre
 - [ ] Supabase → Authentication → activar «Leaked password protection» (aviso de seguridad pendiente).
