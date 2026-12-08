@@ -45,7 +45,7 @@ Reglas del agente:
 
 ### Martes 8 de diciembre
 - [ ] Imprimir 10 carteles (ES/IT/EN/AR/BN) en una copistería.
-- [ ] (Claude) Preparar los correos en italiano para el NAGA y el Milano Welcome Center.
+- [x] (Claude) Preparar los correos en italiano para el NAGA y el Milano Welcome Center. (hecho 8/12: docs/difusion/correos-naga-welcome-center.md)
 
 ### Miércoles 9 de diciembre
 - [ ] Enviar los correos al NAGA y al Milano Welcome Center (y pedir permiso para colgar carteles).
